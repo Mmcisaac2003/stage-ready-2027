@@ -16,27 +16,37 @@
   <div class="card hero">
     <div class="muted" id="dateLabel"></div><h2 id="workoutTitle"></h2><p id="workoutFocus" class="muted"></p>
     <div class="week-strip" id="weekStrip"></div>
-    <div style="margin-top:14px"><div style="display:flex;justify-content:space-between"><span>Workout progress</span><b id="workoutPct">0%</b></div><div class="progress"><div id="workoutBar"></div></div></div>
+    <div style="margin-top:14px"><div class="row-between"><span>Workout progress</span><b id="workoutPct">0%</b></div><div class="progress"><div id="workoutBar"></div></div></div>
   </div>
   <div id="timerBox" class="card hidden"><div class="muted">Rest timer</div><div id="timerText" class="timer">0:00</div><button class="btn danger" onclick="stopTimer()">Stop</button></div>
   <div id="workoutRoot"></div>
   <div class="card notice"><b id="countdown"></b><br><span class="small">Use weekly-average bodyweight and performance—not the home scale’s body-fat estimate—to guide changes.</span></div>
 </section>
 
-<section id="dailyTab" class="tab">
-  <div class="card"><h2>Daily Targets</h2><div class="grid4">
-    <div class="stat"><span>Calories</span><b id="targetCalories"></b><div class="progress"><div id="bar_calories"></div></div></div>
-    <div class="stat"><span>Protein</span><b id="targetProtein"></b><div class="progress"><div id="bar_protein"></div></div></div>
-    <div class="stat"><span>Steps</span><b id="targetSteps"></b><div class="progress"><div id="bar_steps"></div></div></div>
-    <div class="stat"><span>Water</span><b id="targetWater"></b><div class="progress"><div id="bar_water"></div></div></div>
-  </div></div>
-  <div class="card"><h3>Log today</h3><div class="grid">
-    <label>Calories<input id="daily_calories" type="number" inputmode="numeric"></label>
-    <label>Protein (g)<input id="daily_protein" type="number" inputmode="numeric"></label>
-    <label>Steps<input id="daily_steps" type="number" inputmode="numeric"></label>
-    <label>Water (oz)<input id="daily_water" type="number" inputmode="numeric"></label>
-  </div></div>
-  <div class="card notice">Starting targets are estimates. Hold steps reasonably stable and adjust calories from 14-day weight trends, waist, recovery, and gym performance.</div>
+<section id="nutritionTab" class="tab">
+  <div class="card hero">
+    <div class="row-between"><div><div class="muted" id="nutritionDate"></div><h2>Nutrition</h2></div><button class="btn" onclick="copyPreviousDay()">Copy yesterday</button></div>
+    <div class="macro-grid">
+      <div class="macro-stat"><span>Calories</span><b id="macroCalories">0 / 0</b><small id="remainingCalories"></small></div>
+      <div class="macro-stat"><span>Protein</span><b id="macroProtein">0 / 0g</b><small id="remainingProtein"></small></div>
+      <div class="macro-stat"><span>Carbs</span><b id="macroCarbs">0 / 0g</b><small id="remainingCarbs"></small></div>
+      <div class="macro-stat"><span>Fat</span><b id="macroFat">0 / 0g</b><small id="remainingFat"></small></div>
+    </div>
+    <div class="macro-bars">
+      <label>Calories<div class="progress"><div id="bar_calories"></div></div></label>
+      <label>Protein<div class="progress"><div id="bar_protein"></div></div></label>
+      <label>Carbs<div class="progress"><div id="bar_carbs"></div></div></label>
+      <label>Fat<div class="progress"><div id="bar_fat"></div></div></label>
+    </div>
+  </div>
+  <div id="mealRoot"></div>
+  <div class="card">
+    <h3>Daily habits</h3>
+    <div class="grid">
+      <label>Steps<input id="daily_steps" type="number" inputmode="numeric"></label>
+      <label>Water (oz)<input id="daily_water" type="number" inputmode="numeric"></label>
+    </div>
+  </div>
 </section>
 
 <section id="progressTab" class="tab">
@@ -62,30 +72,78 @@
 </section>
 
 <section id="settingsTab" class="tab">
-  <div class="card"><h2>Settings</h2><div class="grid">
+  <div class="card"><h2>Targets</h2><div class="grid">
     <label>Calories<input id="set_calories" type="number"></label>
     <label>Protein (g)<input id="set_protein" type="number"></label>
+    <label>Carbs (g)<input id="set_carbs" type="number"></label>
+    <label>Fat (g)<input id="set_fat" type="number"></label>
     <label>Steps<input id="set_steps" type="number"></label>
     <label>Water (oz)<input id="set_waterOz" type="number"></label>
   </div></div>
+  <div class="card"><h3>Meal targets</h3><p class="muted small">Distribute your daily macros across meals. These can be edited at any time.</p><div id="mealTargetSettings"></div></div>
   <div class="card"><h3>Backup</h3><div class="actions">
     <button class="btn primary" onclick="exportData()">Export data</button>
     <label class="btn">Import data<input class="hidden" type="file" accept=".json" onchange="importData(this)"></label>
     <button class="btn danger" onclick="resetAll()">Reset app</button>
   </div></div>
-  <div class="card notice">Your entries are stored on this device. Export a backup regularly—especially before clearing browser data or changing phones.</div>
+  <div class="card notice">Food logs are stored on this device. Barcode nutrition comes from Open Food Facts and should be checked against the package label.</div>
 </section>
+</div>
+
+<div id="foodModal" class="modal hidden">
+  <div class="modal-card">
+    <div class="row-between"><div><div class="muted small" id="foodMealLabel"></div><h2>Add food</h2></div><button class="icon-btn" onclick="closeFoodModal()">×</button></div>
+    <div class="segmented">
+      <button class="active" onclick="showFoodMode('search',this)">Search</button>
+      <button onclick="showFoodMode('barcode',this)">Barcode</button>
+      <button onclick="showFoodMode('manual',this)">Manual</button>
+      <button onclick="showFoodMode('recent',this)">Recent</button>
+    </div>
+    <div id="foodSearchMode" class="food-mode">
+      <div class="search-row"><input id="foodSearchInput" type="search" placeholder="Search food or brand"><button class="btn primary" onclick="searchFoods()">Search</button></div>
+      <div id="foodSearchResults" class="result-list"></div>
+    </div>
+    <div id="foodBarcodeMode" class="food-mode hidden">
+      <video id="barcodeVideo" playsinline muted></video>
+      <div class="actions"><button class="btn primary" onclick="startBarcodeScanner()">Start camera</button><button class="btn" onclick="stopBarcodeScanner()">Stop</button></div>
+      <div class="search-row"><input id="barcodeInput" inputmode="numeric" placeholder="Or enter UPC/EAN"><button class="btn primary" onclick="lookupBarcode()">Look up</button></div>
+      <p id="barcodeStatus" class="muted small">Camera scanning works on supported mobile browsers. Manual barcode entry always works.</p>
+    </div>
+    <div id="foodManualMode" class="food-mode hidden">
+      <div class="grid">
+        <label>Food name<input id="manualName" type="text"></label>
+        <label>Brand<input id="manualBrand" type="text"></label>
+        <label>Serving label<input id="manualServing" type="text" placeholder="1 serving, 100 g, etc."></label>
+        <label>Calories<input id="manualCalories" type="number"></label>
+        <label>Protein (g)<input id="manualProtein" type="number" step=".1"></label>
+        <label>Carbs (g)<input id="manualCarbs" type="number" step=".1"></label>
+        <label>Fat (g)<input id="manualFat" type="number" step=".1"></label>
+      </div>
+      <button class="btn primary full" onclick="addManualFood()">Add food</button>
+    </div>
+    <div id="foodRecentMode" class="food-mode hidden"><div id="recentFoods" class="result-list"></div></div>
+    <div id="foodServingEditor" class="hidden">
+      <hr>
+      <h3 id="selectedFoodName"></h3><p id="selectedFoodMeta" class="muted"></p>
+      <div class="grid">
+        <label>Servings<input id="selectedServings" type="number" step=".25" min=".01" value="1"></label>
+        <label>Serving size<input id="selectedServingLabel" type="text"></label>
+      </div>
+      <div id="selectedFoodMacros" class="macro-preview"></div>
+      <button class="btn primary full" onclick="confirmFood()">Add to meal</button>
+    </div>
+  </div>
 </div>
 
 <nav><div class="inner">
 <button class="active" onclick="switchTab('todayTab',this)">Today</button>
-<button onclick="switchTab('dailyTab',this)">Daily</button>
+<button onclick="switchTab('nutritionTab',this)">Nutrition</button>
 <button onclick="switchTab('progressTab',this)">Progress</button>
 <button onclick="switchTab('planTab',this)">Plan</button>
 <button onclick="switchTab('settingsTab',this)">Settings</button>
 </div></nav>
 
-<script>window.APP_DATA={"appName": "Stage Ready 2027", "athlete": "Maximus", "startDate": "2026-07-27", "showWindow": "June\u2013July 2027", "bulkEnd": "2027-02-21", "miniCutStart": "2027-03-01", "dailyTargets": {"calories": 3250, "protein": 200, "steps": 8000, "waterOz": 120}, "schedule": {"Monday": {"title": "Push A \u2014 Upper Chest", "focus": "Upper chest, side delts, triceps", "exercises": [{"name": "Low-Incline Smith Press", "sets": 3, "reps": "6\u201310", "rir": "2\u21921", "rest": 180, "cue": "15\u201330\u00b0 bench; controlled pause"}, {"name": "Incline Machine Press", "sets": 3, "reps": "8\u201312", "rir": "2\u21921", "rest": 120, "cue": "Stable setup; full stretch"}, {"name": "Cuffed Behind-the-Back Lateral Raise", "sets": 3, "reps": "10\u201315", "rir": "1", "rest": 75, "cue": "Lead with elbow; no shrug"}, {"name": "Pec Deck", "sets": 2, "reps": "12\u201315", "rir": "1\u21920", "rest": 75, "cue": "Deep stretch; smooth reps"}, {"name": "Overhead Cable Extension", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 90, "cue": "Long-head stretch"}]}, "Tuesday": {"title": "Pull A \u2014 Lat Width", "focus": "Lats, mid-back, rear delts, biceps", "exercises": [{"name": "Cross-Body Lat Pull-Around", "sets": 3, "reps": "10\u201315", "rir": "1", "rest": 90, "cue": "Cable and wrist aligned"}, {"name": "Neutral-Grip Pull-Up / Pulldown", "sets": 3, "reps": "6\u201310", "rir": "2\u21921", "rest": 150, "cue": "Drive elbows down"}, {"name": "Chest-Supported Row", "sets": 3, "reps": "8\u201312", "rir": "2\u21921", "rest": 120, "cue": "45\u00b0 elbows; retract hard"}, {"name": "Reverse Pec Deck", "sets": 3, "reps": "12\u201320", "rir": "1\u21920", "rest": 75, "cue": "Move upper arm, not hands"}, {"name": "Hammer Preacher Curl", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 90, "cue": "No shoulder roll"}]}, "Wednesday": {"title": "Legs A \u2014 Quad Priority", "focus": "Quads, hamstrings, adductors, calves", "exercises": [{"name": "Hack Squat", "sets": 3, "reps": "6\u201310", "rir": "2\u21921", "rest": 210, "cue": "Controlled depth"}, {"name": "Seated Leg Curl", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 120, "cue": "Lean forward; long-length tension"}, {"name": "Leg Extension", "sets": 2, "reps": "10\u201315", "rir": "1\u21920", "rest": 90, "cue": "Hard lockout; controlled eccentric"}, {"name": "Machine Hip Adduction", "sets": 2, "reps": "10\u201315", "rir": "1", "rest": 90, "cue": "Controlled stretch"}, {"name": "Standing Calf Raise", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 90, "cue": "Two-second bottom stretch"}]}, "Thursday": {"title": "Rest & Recovery", "focus": "Recover so the next three sessions stay productive", "exercises": [], "recovery": ["20\u201330 minute easy walk", "5\u201310 minutes mobility", "Hit calories and protein", "Prepare meals", "Sleep 7.5\u20139 hours"]}, "Friday": {"title": "Push B \u2014 Delts", "focus": "Shoulders, upper chest, triceps", "exercises": [{"name": "Machine Shoulder Press", "sets": 3, "reps": "6\u201310", "rir": "2\u21921", "rest": 150, "cue": "Deep, stable ROM"}, {"name": "Low-Incline Dumbbell Press", "sets": 3, "reps": "8\u201312", "rir": "2\u21921", "rest": 120, "cue": "Keep incline low"}, {"name": "Machine Lateral Raise", "sets": 3, "reps": "10\u201315", "rir": "1\u21920", "rest": 75, "cue": "Controlled top position"}, {"name": "Low-to-High Cable Fly", "sets": 2, "reps": "12\u201315", "rir": "1", "rest": 75, "cue": "Sweep up and in"}, {"name": "Cable Pressdown", "sets": 3, "reps": "8\u201312", "rir": "1\u21920", "rest": 90, "cue": "Heavy and strict"}]}, "Saturday": {"title": "Pull B \u2014 Back Thickness", "focus": "Mid-back, lats, rear delts, biceps", "exercises": [{"name": "Super-ROM Cable Row", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 120, "cue": "Reach, then retract"}, {"name": "1-Arm Lat-Focused Cable Row", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 120, "cue": "Elbow toward hip"}, {"name": "Straight-Bar Lat Prayer", "sets": 2, "reps": "12\u201315", "rir": "1\u21920", "rest": 75, "cue": "Big overhead stretch"}, {"name": "Lying Rope Face Pull", "sets": 3, "reps": "10\u201315", "rir": "1", "rest": 75, "cue": "Pause in squeeze"}, {"name": "Bayesian Cable Curl", "sets": 3, "reps": "10\u201315", "rir": "1\u21920", "rest": 90, "cue": "Shoulder behind torso"}]}, "Sunday": {"title": "Legs B \u2014 Hamstrings", "focus": "Hamstrings, glutes, calves", "exercises": [{"name": "Romanian Deadlift", "sets": 3, "reps": "6\u201310", "rir": "3\u21922", "rest": 180, "cue": "Stop before lumbar motion"}, {"name": "Lying Leg Curl", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 120, "cue": "Hips pinned"}, {"name": "Bulgarian Split Squat", "sets": 2, "reps": "8\u201312", "rir": "2\u21921", "rest": 120, "cue": "Controlled depth"}, {"name": "Hip Thrust", "sets": 2, "reps": "8\u201312", "rir": "2\u21921", "rest": 120, "cue": "Posterior pelvic tilt"}, {"name": "Seated Calf Raise", "sets": 3, "reps": "10\u201315", "rir": "1", "rest": 90, "cue": "Full stretch and pause"}]}}};</script>
+<script>window.APP_DATA={"appName":"Stage Ready 2027","athlete":"Maximus","startDate":"2026-07-27","showWindow":"June–July 2027","bulkEnd":"2027-02-21","miniCutStart":"2027-03-01","dailyTargets":{"calories":3250,"protein":200,"carbs":390,"fat":100,"steps":8000,"waterOz":120},"schedule":{"Monday":{"title":"Push A — Upper Chest","focus":"Upper chest, side delts, triceps","exercises":[{"name":"Low-Incline Smith Press","sets":3,"reps":"6–10","rir":"2→1","rest":180,"cue":"15–30° bench; controlled pause"},{"name":"Incline Machine Press","sets":3,"reps":"8–12","rir":"2→1","rest":120,"cue":"Stable setup; full stretch"},{"name":"Cuffed Behind-the-Back Lateral Raise","sets":3,"reps":"10–15","rir":"1","rest":75,"cue":"Lead with elbow; no shrug"},{"name":"Pec Deck","sets":2,"reps":"12–15","rir":"1→0","rest":75,"cue":"Deep stretch; smooth reps"},{"name":"Overhead Cable Extension","sets":3,"reps":"8–12","rir":"1","rest":90,"cue":"Long-head stretch"}]},"Tuesday":{"title":"Pull A — Lat Width","focus":"Lats, mid-back, rear delts, biceps","exercises":[{"name":"Cross-Body Lat Pull-Around","sets":3,"reps":"10–15","rir":"1","rest":90,"cue":"Cable and wrist aligned"},{"name":"Neutral-Grip Pull-Up / Pulldown","sets":3,"reps":"6–10","rir":"2→1","rest":150,"cue":"Drive elbows down"},{"name":"Chest-Supported Row","sets":3,"reps":"8–12","rir":"2→1","rest":120,"cue":"45° elbows; retract hard"},{"name":"Reverse Pec Deck","sets":3,"reps":"12–20","rir":"1→0","rest":75,"cue":"Move upper arm, not hands"},{"name":"Hammer Preacher Curl","sets":3,"reps":"8–12","rir":"1","rest":90,"cue":"No shoulder roll"}]},"Wednesday":{"title":"Legs A — Quad Priority","focus":"Quads, hamstrings, adductors, calves","exercises":[{"name":"Hack Squat","sets":3,"reps":"6–10","rir":"2→1","rest":210,"cue":"Controlled depth"},{"name":"Seated Leg Curl","sets":3,"reps":"8–12","rir":"1","rest":120,"cue":"Lean forward; long-length tension"},{"name":"Leg Extension","sets":2,"reps":"10–15","rir":"1→0","rest":90,"cue":"Hard lockout; controlled eccentric"},{"name":"Machine Hip Adduction","sets":2,"reps":"10–15","rir":"1","rest":90,"cue":"Controlled stretch"},{"name":"Standing Calf Raise","sets":3,"reps":"8–12","rir":"1","rest":90,"cue":"Two-second bottom stretch"}]},"Thursday":{"title":"Rest & Recovery","focus":"Recover so the next three sessions stay productive","exercises":[],"recovery":["20–30 minute easy walk","5–10 minutes mobility","Hit calories and protein","Prepare meals","Sleep 7.5–9 hours"]},"Friday":{"title":"Push B — Delts","focus":"Shoulders, upper chest, triceps","exercises":[{"name":"Machine Shoulder Press","sets":3,"reps":"6–10","rir":"2→1","rest":150,"cue":"Deep, stable ROM"},{"name":"Low-Incline Dumbbell Press","sets":3,"reps":"8–12","rir":"2→1","rest":120,"cue":"Keep incline low"},{"name":"Machine Lateral Raise","sets":3,"reps":"10–15","rir":"1→0","rest":75,"cue":"Controlled top position"},{"name":"Low-to-High Cable Fly","sets":2,"reps":"12–15","rir":"1","rest":75,"cue":"Sweep up and in"},{"name":"Cable Pressdown","sets":3,"reps":"8–12","rir":"1→0","rest":90,"cue":"Heavy and strict"}]},"Saturday":{"title":"Pull B — Back Thickness","focus":"Mid-back, lats, rear delts, biceps","exercises":[{"name":"Super-ROM Cable Row","sets":3,"reps":"8–12","rir":"1","rest":120,"cue":"Reach, then retract"},{"name":"1-Arm Lat-Focused Cable Row","sets":3,"reps":"8–12","rir":"1","rest":120,"cue":"Elbow toward hip"},{"name":"Straight-Bar Lat Prayer","sets":2,"reps":"12–15","rir":"1→0","rest":75,"cue":"Big overhead stretch"},{"name":"Lying Rope Face Pull","sets":3,"reps":"10–15","rir":"1","rest":75,"cue":"Pause in squeeze"},{"name":"Bayesian Cable Curl","sets":3,"reps":"10–15","rir":"1→0","rest":90,"cue":"Shoulder behind torso"}]},"Sunday":{"title":"Legs B — Hamstrings","focus":"Hamstrings, glutes, calves","exercises":[{"name":"Romanian Deadlift","sets":3,"reps":"6–10","rir":"3→2","rest":180,"cue":"Stop before lumbar motion"},{"name":"Lying Leg Curl","sets":3,"reps":"8–12","rir":"1","rest":120,"cue":"Hips pinned"},{"name":"Bulgarian Split Squat","sets":2,"reps":"8–12","rir":"2→1","rest":120,"cue":"Controlled depth"},{"name":"Hip Thrust","sets":2,"reps":"8–12","rir":"2→1","rest":120,"cue":"Posterior pelvic tilt"},{"name":"Seated Calf Raise","sets":3,"reps":"10–15","rir":"1","rest":90,"cue":"Full stretch and pause"}]}}};</script>
 <script src="app.js"></script>
 <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('service-worker.js');</script>
 </body></html>
