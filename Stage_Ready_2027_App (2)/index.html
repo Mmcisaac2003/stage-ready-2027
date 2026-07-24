@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Stage Ready 2027</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><small>MAXIMUS</small><h1>Stage Ready 2027</h1></div><div id="phasePill" class="pill"></div></header>
+
+<section id="todayTab" class="tab active">
+  <div class="card hero">
+    <div class="muted" id="dateLabel"></div><h2 id="workoutTitle"></h2><p id="workoutFocus" class="muted"></p>
+    <div class="week-strip" id="weekStrip"></div>
+    <div style="margin-top:14px"><div style="display:flex;justify-content:space-between"><span>Workout progress</span><b id="workoutPct">0%</b></div><div class="progress"><div id="workoutBar"></div></div></div>
+  </div>
+  <div id="timerBox" class="card hidden"><div class="muted">Rest timer</div><div id="timerText" class="timer">0:00</div><button class="btn danger" onclick="stopTimer()">Stop</button></div>
+  <div id="workoutRoot"></div>
+  <div class="card notice"><b id="countdown"></b><br><span class="small">Use weekly-average bodyweight and performance—not the home scale’s body-fat estimate—to guide changes.</span></div>
+</section>
+
+<section id="dailyTab" class="tab">
+  <div class="card"><h2>Daily Targets</h2><div class="grid4">
+    <div class="stat"><span>Calories</span><b id="targetCalories"></b><div class="progress"><div id="bar_calories"></div></div></div>
+    <div class="stat"><span>Protein</span><b id="targetProtein"></b><div class="progress"><div id="bar_protein"></div></div></div>
+    <div class="stat"><span>Steps</span><b id="targetSteps"></b><div class="progress"><div id="bar_steps"></div></div></div>
+    <div class="stat"><span>Water</span><b id="targetWater"></b><div class="progress"><div id="bar_water"></div></div></div>
+  </div></div>
+  <div class="card"><h3>Log today</h3><div class="grid">
+    <label>Calories<input id="daily_calories" type="number" inputmode="numeric"></label>
+    <label>Protein (g)<input id="daily_protein" type="number" inputmode="numeric"></label>
+    <label>Steps<input id="daily_steps" type="number" inputmode="numeric"></label>
+    <label>Water (oz)<input id="daily_water" type="number" inputmode="numeric"></label>
+  </div></div>
+  <div class="card notice">Starting targets are estimates. Hold steps reasonably stable and adjust calories from 14-day weight trends, waist, recovery, and gym performance.</div>
+</section>
+
+<section id="progressTab" class="tab">
+  <div class="card"><h2>Bodyweight Trend</h2><canvas id="weightChart"></canvas></div>
+  <div class="card"><div class="grid">
+    <label>Date<input id="weightDate" type="date"></label>
+    <label>Bodyweight<input id="weightValue" type="number" inputmode="decimal" step=".1"></label>
+  </div><button class="btn primary" style="margin-top:10px" onclick="addWeight()">Add weigh-in</button></div>
+  <div class="card"><h3>Recent weigh-ins</h3><div id="weightRows"></div></div>
+</section>
+
+<section id="planTab" class="tab">
+  <div class="card"><h2>Annual Plan</h2>
+    <div class="checkitem"><span><b>Jul 27–Sep 6</b><br><span class="muted">Foundation: technique and baseline loads</span></span></div>
+    <div class="checkitem"><span><b>Sep 7–Oct 18</b><br><span class="muted">Lat and upper-chest specialization</span></span></div>
+    <div class="checkitem"><span><b>Oct 19–Nov 29</b><br><span class="muted">Strength-hypertrophy progression</span></span></div>
+    <div class="checkitem"><span><b>Nov 30–Jan 10</b><br><span class="muted">Back and delt specialization</span></span></div>
+    <div class="checkitem"><span><b>Jan 11–Feb 21</b><br><span class="muted">Consolidate gains; choose mini-cut timing</span></span></div>
+    <div class="checkitem"><span><b>Feb 22–28</b><br><span class="muted">Deload and assessment</span></span></div>
+    <div class="checkitem"><span><b>Mar 1 onward</b><br><span class="muted">Mini-cut or contest-prep transition based on confirmed show date</span></span></div>
+  </div>
+  <div class="card"><h3>Progression</h3><p>Stay inside the rep range. Once every working set reaches the top of the range at the prescribed RIR with clean technique, add the smallest practical amount of weight.</p><p class="muted">Weeks 1–5 build; week 6 deload at roughly half the working sets and 4–5 RIR.</p></div>
+</section>
+
+<section id="settingsTab" class="tab">
+  <div class="card"><h2>Settings</h2><div class="grid">
+    <label>Calories<input id="set_calories" type="number"></label>
+    <label>Protein (g)<input id="set_protein" type="number"></label>
+    <label>Steps<input id="set_steps" type="number"></label>
+    <label>Water (oz)<input id="set_waterOz" type="number"></label>
+  </div></div>
+  <div class="card"><h3>Backup</h3><div class="actions">
+    <button class="btn primary" onclick="exportData()">Export data</button>
+    <label class="btn">Import data<input class="hidden" type="file" accept=".json" onchange="importData(this)"></label>
+    <button class="btn danger" onclick="resetAll()">Reset app</button>
+  </div></div>
+  <div class="card notice">Your entries are stored on this device. Export a backup regularly—especially before clearing browser data or changing phones.</div>
+</section>
+</div>
+
+<nav><div class="inner">
+<button class="active" onclick="switchTab('todayTab',this)">Today</button>
+<button onclick="switchTab('dailyTab',this)">Daily</button>
+<button onclick="switchTab('progressTab',this)">Progress</button>
+<button onclick="switchTab('planTab',this)">Plan</button>
+<button onclick="switchTab('settingsTab',this)">Settings</button>
+</div></nav>
+
+<script>window.APP_DATA={"appName": "Stage Ready 2027", "athlete": "Maximus", "startDate": "2026-07-27", "showWindow": "June\u2013July 2027", "bulkEnd": "2027-02-21", "miniCutStart": "2027-03-01", "dailyTargets": {"calories": 3250, "protein": 200, "steps": 8000, "waterOz": 120}, "schedule": {"Monday": {"title": "Push A \u2014 Upper Chest", "focus": "Upper chest, side delts, triceps", "exercises": [{"name": "Low-Incline Smith Press", "sets": 3, "reps": "6\u201310", "rir": "2\u21921", "rest": 180, "cue": "15\u201330\u00b0 bench; controlled pause"}, {"name": "Incline Machine Press", "sets": 3, "reps": "8\u201312", "rir": "2\u21921", "rest": 120, "cue": "Stable setup; full stretch"}, {"name": "Cuffed Behind-the-Back Lateral Raise", "sets": 3, "reps": "10\u201315", "rir": "1", "rest": 75, "cue": "Lead with elbow; no shrug"}, {"name": "Pec Deck", "sets": 2, "reps": "12\u201315", "rir": "1\u21920", "rest": 75, "cue": "Deep stretch; smooth reps"}, {"name": "Overhead Cable Extension", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 90, "cue": "Long-head stretch"}]}, "Tuesday": {"title": "Pull A \u2014 Lat Width", "focus": "Lats, mid-back, rear delts, biceps", "exercises": [{"name": "Cross-Body Lat Pull-Around", "sets": 3, "reps": "10\u201315", "rir": "1", "rest": 90, "cue": "Cable and wrist aligned"}, {"name": "Neutral-Grip Pull-Up / Pulldown", "sets": 3, "reps": "6\u201310", "rir": "2\u21921", "rest": 150, "cue": "Drive elbows down"}, {"name": "Chest-Supported Row", "sets": 3, "reps": "8\u201312", "rir": "2\u21921", "rest": 120, "cue": "45\u00b0 elbows; retract hard"}, {"name": "Reverse Pec Deck", "sets": 3, "reps": "12\u201320", "rir": "1\u21920", "rest": 75, "cue": "Move upper arm, not hands"}, {"name": "Hammer Preacher Curl", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 90, "cue": "No shoulder roll"}]}, "Wednesday": {"title": "Legs A \u2014 Quad Priority", "focus": "Quads, hamstrings, adductors, calves", "exercises": [{"name": "Hack Squat", "sets": 3, "reps": "6\u201310", "rir": "2\u21921", "rest": 210, "cue": "Controlled depth"}, {"name": "Seated Leg Curl", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 120, "cue": "Lean forward; long-length tension"}, {"name": "Leg Extension", "sets": 2, "reps": "10\u201315", "rir": "1\u21920", "rest": 90, "cue": "Hard lockout; controlled eccentric"}, {"name": "Machine Hip Adduction", "sets": 2, "reps": "10\u201315", "rir": "1", "rest": 90, "cue": "Controlled stretch"}, {"name": "Standing Calf Raise", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 90, "cue": "Two-second bottom stretch"}]}, "Thursday": {"title": "Rest & Recovery", "focus": "Recover so the next three sessions stay productive", "exercises": [], "recovery": ["20\u201330 minute easy walk", "5\u201310 minutes mobility", "Hit calories and protein", "Prepare meals", "Sleep 7.5\u20139 hours"]}, "Friday": {"title": "Push B \u2014 Delts", "focus": "Shoulders, upper chest, triceps", "exercises": [{"name": "Machine Shoulder Press", "sets": 3, "reps": "6\u201310", "rir": "2\u21921", "rest": 150, "cue": "Deep, stable ROM"}, {"name": "Low-Incline Dumbbell Press", "sets": 3, "reps": "8\u201312", "rir": "2\u21921", "rest": 120, "cue": "Keep incline low"}, {"name": "Machine Lateral Raise", "sets": 3, "reps": "10\u201315", "rir": "1\u21920", "rest": 75, "cue": "Controlled top position"}, {"name": "Low-to-High Cable Fly", "sets": 2, "reps": "12\u201315", "rir": "1", "rest": 75, "cue": "Sweep up and in"}, {"name": "Cable Pressdown", "sets": 3, "reps": "8\u201312", "rir": "1\u21920", "rest": 90, "cue": "Heavy and strict"}]}, "Saturday": {"title": "Pull B \u2014 Back Thickness", "focus": "Mid-back, lats, rear delts, biceps", "exercises": [{"name": "Super-ROM Cable Row", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 120, "cue": "Reach, then retract"}, {"name": "1-Arm Lat-Focused Cable Row", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 120, "cue": "Elbow toward hip"}, {"name": "Straight-Bar Lat Prayer", "sets": 2, "reps": "12\u201315", "rir": "1\u21920", "rest": 75, "cue": "Big overhead stretch"}, {"name": "Lying Rope Face Pull", "sets": 3, "reps": "10\u201315", "rir": "1", "rest": 75, "cue": "Pause in squeeze"}, {"name": "Bayesian Cable Curl", "sets": 3, "reps": "10\u201315", "rir": "1\u21920", "rest": 90, "cue": "Shoulder behind torso"}]}, "Sunday": {"title": "Legs B \u2014 Hamstrings", "focus": "Hamstrings, glutes, calves", "exercises": [{"name": "Romanian Deadlift", "sets": 3, "reps": "6\u201310", "rir": "3\u21922", "rest": 180, "cue": "Stop before lumbar motion"}, {"name": "Lying Leg Curl", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 120, "cue": "Hips pinned"}, {"name": "Bulgarian Split Squat", "sets": 2, "reps": "8\u201312", "rir": "2\u21921", "rest": 120, "cue": "Controlled depth"}, {"name": "Hip Thrust", "sets": 2, "reps": "8\u201312", "rir": "2\u21921", "rest": 120, "cue": "Posterior pelvic tilt"}, {"name": "Seated Calf Raise", "sets": 3, "reps": "10\u201315", "rir": "1", "rest": 90, "cue": "Full stretch and pause"}]}}};</script>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('service-worker.js');</script>
+</body></html>

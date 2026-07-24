@@ -1,0 +1,304 @@
+{
+  "appName": "Stage Ready 2027",
+  "athlete": "Maximus",
+  "startDate": "2026-07-27",
+  "showWindow": "June\u2013July 2027",
+  "bulkEnd": "2027-02-21",
+  "miniCutStart": "2027-03-01",
+  "dailyTargets": {
+    "calories": 3250,
+    "protein": 200,
+    "steps": 8000,
+    "waterOz": 120
+  },
+  "schedule": {
+    "Monday": {
+      "title": "Push A \u2014 Upper Chest",
+      "focus": "Upper chest, side delts, triceps",
+      "exercises": [
+        {
+          "name": "Low-Incline Smith Press",
+          "sets": 3,
+          "reps": "6\u201310",
+          "rir": "2\u21921",
+          "rest": 180,
+          "cue": "15\u201330\u00b0 bench; controlled pause"
+        },
+        {
+          "name": "Incline Machine Press",
+          "sets": 3,
+          "reps": "8\u201312",
+          "rir": "2\u21921",
+          "rest": 120,
+          "cue": "Stable setup; full stretch"
+        },
+        {
+          "name": "Cuffed Behind-the-Back Lateral Raise",
+          "sets": 3,
+          "reps": "10\u201315",
+          "rir": "1",
+          "rest": 75,
+          "cue": "Lead with elbow; no shrug"
+        },
+        {
+          "name": "Pec Deck",
+          "sets": 2,
+          "reps": "12\u201315",
+          "rir": "1\u21920",
+          "rest": 75,
+          "cue": "Deep stretch; smooth reps"
+        },
+        {
+          "name": "Overhead Cable Extension",
+          "sets": 3,
+          "reps": "8\u201312",
+          "rir": "1",
+          "rest": 90,
+          "cue": "Long-head stretch"
+        }
+      ]
+    },
+    "Tuesday": {
+      "title": "Pull A \u2014 Lat Width",
+      "focus": "Lats, mid-back, rear delts, biceps",
+      "exercises": [
+        {
+          "name": "Cross-Body Lat Pull-Around",
+          "sets": 3,
+          "reps": "10\u201315",
+          "rir": "1",
+          "rest": 90,
+          "cue": "Cable and wrist aligned"
+        },
+        {
+          "name": "Neutral-Grip Pull-Up / Pulldown",
+          "sets": 3,
+          "reps": "6\u201310",
+          "rir": "2\u21921",
+          "rest": 150,
+          "cue": "Drive elbows down"
+        },
+        {
+          "name": "Chest-Supported Row",
+          "sets": 3,
+          "reps": "8\u201312",
+          "rir": "2\u21921",
+          "rest": 120,
+          "cue": "45\u00b0 elbows; retract hard"
+        },
+        {
+          "name": "Reverse Pec Deck",
+          "sets": 3,
+          "reps": "12\u201320",
+          "rir": "1\u21920",
+          "rest": 75,
+          "cue": "Move upper arm, not hands"
+        },
+        {
+          "name": "Hammer Preacher Curl",
+          "sets": 3,
+          "reps": "8\u201312",
+          "rir": "1",
+          "rest": 90,
+          "cue": "No shoulder roll"
+        }
+      ]
+    },
+    "Wednesday": {
+      "title": "Legs A \u2014 Quad Priority",
+      "focus": "Quads, hamstrings, adductors, calves",
+      "exercises": [
+        {
+          "name": "Hack Squat",
+          "sets": 3,
+          "reps": "6\u201310",
+          "rir": "2\u21921",
+          "rest": 210,
+          "cue": "Controlled depth"
+        },
+        {
+          "name": "Seated Leg Curl",
+          "sets": 3,
+          "reps": "8\u201312",
+          "rir": "1",
+          "rest": 120,
+          "cue": "Lean forward; long-length tension"
+        },
+        {
+          "name": "Leg Extension",
+          "sets": 2,
+          "reps": "10\u201315",
+          "rir": "1\u21920",
+          "rest": 90,
+          "cue": "Hard lockout; controlled eccentric"
+        },
+        {
+          "name": "Machine Hip Adduction",
+          "sets": 2,
+          "reps": "10\u201315",
+          "rir": "1",
+          "rest": 90,
+          "cue": "Controlled stretch"
+        },
+        {
+          "name": "Standing Calf Raise",
+          "sets": 3,
+          "reps": "8\u201312",
+          "rir": "1",
+          "rest": 90,
+          "cue": "Two-second bottom stretch"
+        }
+      ]
+    },
+    "Thursday": {
+      "title": "Rest & Recovery",
+      "focus": "Recover so the next three sessions stay productive",
+      "exercises": [],
+      "recovery": [
+        "20\u201330 minute easy walk",
+        "5\u201310 minutes mobility",
+        "Hit calories and protein",
+        "Prepare meals",
+        "Sleep 7.5\u20139 hours"
+      ]
+    },
+    "Friday": {
+      "title": "Push B \u2014 Delts",
+      "focus": "Shoulders, upper chest, triceps",
+      "exercises": [
+        {
+          "name": "Machine Shoulder Press",
+          "sets": 3,
+          "reps": "6\u201310",
+          "rir": "2\u21921",
+          "rest": 150,
+          "cue": "Deep, stable ROM"
+        },
+        {
+          "name": "Low-Incline Dumbbell Press",
+          "sets": 3,
+          "reps": "8\u201312",
+          "rir": "2\u21921",
+          "rest": 120,
+          "cue": "Keep incline low"
+        },
+        {
+          "name": "Machine Lateral Raise",
+          "sets": 3,
+          "reps": "10\u201315",
+          "rir": "1\u21920",
+          "rest": 75,
+          "cue": "Controlled top position"
+        },
+        {
+          "name": "Low-to-High Cable Fly",
+          "sets": 2,
+          "reps": "12\u201315",
+          "rir": "1",
+          "rest": 75,
+          "cue": "Sweep up and in"
+        },
+        {
+          "name": "Cable Pressdown",
+          "sets": 3,
+          "reps": "8\u201312",
+          "rir": "1\u21920",
+          "rest": 90,
+          "cue": "Heavy and strict"
+        }
+      ]
+    },
+    "Saturday": {
+      "title": "Pull B \u2014 Back Thickness",
+      "focus": "Mid-back, lats, rear delts, biceps",
+      "exercises": [
+        {
+          "name": "Super-ROM Cable Row",
+          "sets": 3,
+          "reps": "8\u201312",
+          "rir": "1",
+          "rest": 120,
+          "cue": "Reach, then retract"
+        },
+        {
+          "name": "1-Arm Lat-Focused Cable Row",
+          "sets": 3,
+          "reps": "8\u201312",
+          "rir": "1",
+          "rest": 120,
+          "cue": "Elbow toward hip"
+        },
+        {
+          "name": "Straight-Bar Lat Prayer",
+          "sets": 2,
+          "reps": "12\u201315",
+          "rir": "1\u21920",
+          "rest": 75,
+          "cue": "Big overhead stretch"
+        },
+        {
+          "name": "Lying Rope Face Pull",
+          "sets": 3,
+          "reps": "10\u201315",
+          "rir": "1",
+          "rest": 75,
+          "cue": "Pause in squeeze"
+        },
+        {
+          "name": "Bayesian Cable Curl",
+          "sets": 3,
+          "reps": "10\u201315",
+          "rir": "1\u21920",
+          "rest": 90,
+          "cue": "Shoulder behind torso"
+        }
+      ]
+    },
+    "Sunday": {
+      "title": "Legs B \u2014 Hamstrings",
+      "focus": "Hamstrings, glutes, calves",
+      "exercises": [
+        {
+          "name": "Romanian Deadlift",
+          "sets": 3,
+          "reps": "6\u201310",
+          "rir": "3\u21922",
+          "rest": 180,
+          "cue": "Stop before lumbar motion"
+        },
+        {
+          "name": "Lying Leg Curl",
+          "sets": 3,
+          "reps": "8\u201312",
+          "rir": "1",
+          "rest": 120,
+          "cue": "Hips pinned"
+        },
+        {
+          "name": "Bulgarian Split Squat",
+          "sets": 2,
+          "reps": "8\u201312",
+          "rir": "2\u21921",
+          "rest": 120,
+          "cue": "Controlled depth"
+        },
+        {
+          "name": "Hip Thrust",
+          "sets": 2,
+          "reps": "8\u201312",
+          "rir": "2\u21921",
+          "rest": 120,
+          "cue": "Posterior pelvic tilt"
+        },
+        {
+          "name": "Seated Calf Raise",
+          "sets": 3,
+          "reps": "10\u201315",
+          "rir": "1",
+          "rest": 90,
+          "cue": "Full stretch and pause"
+        }
+      ]
+    }
+  }
+}
