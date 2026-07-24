@@ -30,3 +30,10 @@ Entries are stored in the browser on that device. Use **Settings → Export data
 
 ## Important
 This is a training-management tool, not medical care or a guarantee of winning. Contest preparation should be supervised by qualified professionals.
+
+
+## v2 prep improvements
+- Editable phase weight ranges and target weights
+- Persistent weekly phase-specific prep checklist
+- Current-phase goal comparison using latest weigh-in
+- Roadmap progress and recommended rate guidance
