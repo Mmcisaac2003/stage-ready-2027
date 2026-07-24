@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Stage Ready 2027</title>
+<style>
+:root{
+  --bg:#0b1220;--panel:#111827;--panel2:#172033;--text:#f8fafc;--muted:#94a3b8;
+  --gold:#d4af37;--gold2:#f4d76b;--green:#22c55e;--red:#ef4444;--blue:#3b82f6;
+  --border:#263449;--shadow:0 14px 40px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box}html{background:var(--bg);color-scheme:dark}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:
+radial-gradient(circle at top right,rgba(212,175,55,.12),transparent 32%),var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}.app{max-width:1000px;margin:auto;padding:16px 16px 92px}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:6px 0 18px}
+.brand h1{font-size:1.35rem;margin:0}.brand small{color:var(--gold)}
+.pill{background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.35);color:var(--gold2);padding:8px 12px;border-radius:999px;font-weight:700;font-size:.82rem}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.02),transparent),var(--panel);border:1px solid var(--border);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(135deg,rgba(212,175,55,.14),rgba(59,130,246,.08)),var(--panel)}
+h2,h3,p{margin-top:0}.muted{color:var(--muted)}.gold{color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:12px}.stat b{display:block;font-size:1.15rem;margin-top:3px}.stat span{font-size:.75rem;color:var(--muted)}
+.progress{height:10px;background:#1f2b3d;border-radius:999px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0}
+.exercise{border:1px solid var(--border);border-radius:16px;margin:12px 0;overflow:hidden;background:#0f172a}
+.exercise-head{padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.exercise-title{font-weight:800}.meta{color:var(--muted);font-size:.82rem;margin-top:4px}.cue{font-size:.82rem;color:#cbd5e1;margin-top:7px}
+.setrow{display:grid;grid-template-columns:38px 1fr 1fr 1fr 44px;gap:8px;padding:9px 12px;border-top:1px solid var(--border);align-items:center}
+.setrow label{font-size:.75rem;color:var(--muted)}.setnum{font-weight:800;text-align:center}
+input[type=number],input[type=text],textarea,select{width:100%;background:#0b1220;color:var(--text);border:1px solid #334155;border-radius:10px;padding:9px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:800;cursor:pointer;background:#263449;color:white}
+.btn.primary{background:linear-gradient(135deg,var(--gold),#b78b13);color:#111827}.btn.green{background:var(--green);color:#052e16}.btn.danger{background:#7f1d1d}
+.timer{font-size:2rem;font-weight:900;letter-spacing:.04em}.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.daybtn{padding:10px 4px;border-radius:12px;border:1px solid var(--border);background:var(--panel2);color:var(--muted);font-size:.72rem;font-weight:800}
+.daybtn.active{color:#111827;background:var(--gold);border-color:var(--gold)}.daybtn.done:after{content:"✓";display:block}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;justify-content:center;z-index:20}
+nav .inner{max-width:1000px;width:100%;display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{background:none;border:0;color:var(--muted);padding:12px 4px;font-size:.72rem}nav button.active{color:var(--gold2)}
+.tab{display:none}.tab.active{display:block}
+.checkitem{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.checkitem:last-child{border-bottom:0}.checkitem span{flex:1}
+canvas{width:100%;height:220px;background:#0b1220;border-radius:12px}
+.notice{border-left:4px solid var(--gold);padding:10px 12px;background:rgba(212,175,55,.08);border-radius:8px;color:#fde68a}
+.small{font-size:.8rem}.right{text-align:right}.hidden{display:none!important}
+@media(max-width:720px){.grid4{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.setrow{grid-template-columns:32px 1fr 1fr 1fr 38px}.app{padding:10px 10px 88px}.card{border-radius:15px;padding:13px}}
+</style>
+
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><small>MAXIMUS</small><h1>Stage Ready 2027</h1></div><div id="phasePill" class="pill"></div></header>
+
+<section id="todayTab" class="tab active">
+  <div class="card hero">
+    <div class="muted" id="dateLabel"></div><h2 id="workoutTitle"></h2><p id="workoutFocus" class="muted"></p>
+    <div class="week-strip" id="weekStrip"></div>
+    <div style="margin-top:14px"><div style="display:flex;justify-content:space-between"><span>Workout progress</span><b id="workoutPct">0%</b></div><div class="progress"><div id="workoutBar"></div></div></div>
+  </div>
+  <div id="timerBox" class="card hidden"><div class="muted">Rest timer</div><div id="timerText" class="timer">0:00</div><button class="btn danger" onclick="stopTimer()">Stop</button></div>
+  <div id="workoutRoot"></div>
+  <div class="card notice"><b id="countdown"></b><br><span class="small">Use weekly-average bodyweight and performance—not the home scale’s body-fat estimate—to guide changes.</span></div>
+</section>
+
+<section id="dailyTab" class="tab">
+  <div class="card"><h2>Daily Targets</h2><div class="grid4">
+    <div class="stat"><span>Calories</span><b id="targetCalories"></b><div class="progress"><div id="bar_calories"></div></div></div>
+    <div class="stat"><span>Protein</span><b id="targetProtein"></b><div class="progress"><div id="bar_protein"></div></div></div>
+    <div class="stat"><span>Steps</span><b id="targetSteps"></b><div class="progress"><div id="bar_steps"></div></div></div>
+    <div class="stat"><span>Water</span><b id="targetWater"></b><div class="progress"><div id="bar_water"></div></div></div>
+  </div></div>
+  <div class="card"><h3>Log today</h3><div class="grid">
+    <label>Calories<input id="daily_calories" type="number" inputmode="numeric"></label>
+    <label>Protein (g)<input id="daily_protein" type="number" inputmode="numeric"></label>
+    <label>Steps<input id="daily_steps" type="number" inputmode="numeric"></label>
+    <label>Water (oz)<input id="daily_water" type="number" inputmode="numeric"></label>
+  </div></div>
+  <div class="card notice">Starting targets are estimates. Hold steps reasonably stable and adjust calories from 14-day weight trends, waist, recovery, and gym performance.</div>
+</section>
+
+<section id="progressTab" class="tab">
+  <div class="card"><h2>Bodyweight Trend</h2><canvas id="weightChart"></canvas></div>
+  <div class="card"><div class="grid">
+    <label>Date<input id="weightDate" type="date"></label>
+    <label>Bodyweight<input id="weightValue" type="number" inputmode="decimal" step=".1"></label>
+  </div><button class="btn primary" style="margin-top:10px" onclick="addWeight()">Add weigh-in</button></div>
+  <div class="card"><h3>Recent weigh-ins</h3><div id="weightRows"></div></div>
+</section>
+
+<section id="planTab" class="tab">
+  <div class="card"><h2>Annual Plan</h2>
+    <div class="checkitem"><span><b>Jul 27–Sep 6</b><br><span class="muted">Foundation: technique and baseline loads</span></span></div>
+    <div class="checkitem"><span><b>Sep 7–Oct 18</b><br><span class="muted">Lat and upper-chest specialization</span></span></div>
+    <div class="checkitem"><span><b>Oct 19–Nov 29</b><br><span class="muted">Strength-hypertrophy progression</span></span></div>
+    <div class="checkitem"><span><b>Nov 30–Jan 10</b><br><span class="muted">Back and delt specialization</span></span></div>
+    <div class="checkitem"><span><b>Jan 11–Feb 21</b><br><span class="muted">Consolidate gains; choose mini-cut timing</span></span></div>
+    <div class="checkitem"><span><b>Feb 22–28</b><br><span class="muted">Deload and assessment</span></span></div>
+    <div class="checkitem"><span><b>Mar 1 onward</b><br><span class="muted">Mini-cut or contest-prep transition based on confirmed show date</span></span></div>
+  </div>
+  <div class="card"><h3>Progression</h3><p>Stay inside the rep range. Once every working set reaches the top of the range at the prescribed RIR with clean technique, add the smallest practical amount of weight.</p><p class="muted">Weeks 1–5 build; week 6 deload at roughly half the working sets and 4–5 RIR.</p></div>
+</section>
+
+<section id="settingsTab" class="tab">
+  <div class="card"><h2>Settings</h2><div class="grid">
+    <label>Calories<input id="set_calories" type="number"></label>
+    <label>Protein (g)<input id="set_protein" type="number"></label>
+    <label>Steps<input id="set_steps" type="number"></label>
+    <label>Water (oz)<input id="set_waterOz" type="number"></label>
+  </div></div>
+  <div class="card"><h3>Backup</h3><div class="actions">
+    <button class="btn primary" onclick="exportData()">Export data</button>
+    <label class="btn">Import data<input class="hidden" type="file" accept=".json" onchange="importData(this)"></label>
+    <button class="btn danger" onclick="resetAll()">Reset app</button>
+  </div></div>
+  <div class="card notice">Your entries are stored on this device. Export a backup regularly—especially before clearing browser data or changing phones.</div>
+</section>
+</div>
+
+<nav><div class="inner">
+<button class="active" onclick="switchTab('todayTab',this)">Today</button>
+<button onclick="switchTab('dailyTab',this)">Daily</button>
+<button onclick="switchTab('progressTab',this)">Progress</button>
+<button onclick="switchTab('planTab',this)">Plan</button>
+<button onclick="switchTab('settingsTab',this)">Settings</button>
+</div></nav>
+
+<script>window.APP_DATA={"appName": "Stage Ready 2027", "athlete": "Maximus", "startDate": "2026-07-27", "showWindow": "June\u2013July 2027", "bulkEnd": "2027-02-21", "miniCutStart": "2027-03-01", "dailyTargets": {"calories": 3250, "protein": 200, "steps": 8000, "waterOz": 120}, "schedule": {"Monday": {"title": "Push A \u2014 Upper Chest", "focus": "Upper chest, side delts, triceps", "exercises": [{"name": "Low-Incline Smith Press", "sets": 3, "reps": "6\u201310", "rir": "2\u21921", "rest": 180, "cue": "15\u201330\u00b0 bench; controlled pause"}, {"name": "Incline Machine Press", "sets": 3, "reps": "8\u201312", "rir": "2\u21921", "rest": 120, "cue": "Stable setup; full stretch"}, {"name": "Cuffed Behind-the-Back Lateral Raise", "sets": 3, "reps": "10\u201315", "rir": "1", "rest": 75, "cue": "Lead with elbow; no shrug"}, {"name": "Pec Deck", "sets": 2, "reps": "12\u201315", "rir": "1\u21920", "rest": 75, "cue": "Deep stretch; smooth reps"}, {"name": "Overhead Cable Extension", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 90, "cue": "Long-head stretch"}]}, "Tuesday": {"title": "Pull A \u2014 Lat Width", "focus": "Lats, mid-back, rear delts, biceps", "exercises": [{"name": "Cross-Body Lat Pull-Around", "sets": 3, "reps": "10\u201315", "rir": "1", "rest": 90, "cue": "Cable and wrist aligned"}, {"name": "Neutral-Grip Pull-Up / Pulldown", "sets": 3, "reps": "6\u201310", "rir": "2\u21921", "rest": 150, "cue": "Drive elbows down"}, {"name": "Chest-Supported Row", "sets": 3, "reps": "8\u201312", "rir": "2\u21921", "rest": 120, "cue": "45\u00b0 elbows; retract hard"}, {"name": "Reverse Pec Deck", "sets": 3, "reps": "12\u201320", "rir": "1\u21920", "rest": 75, "cue": "Move upper arm, not hands"}, {"name": "Hammer Preacher Curl", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 90, "cue": "No shoulder roll"}]}, "Wednesday": {"title": "Legs A \u2014 Quad Priority", "focus": "Quads, hamstrings, adductors, calves", "exercises": [{"name": "Hack Squat", "sets": 3, "reps": "6\u201310", "rir": "2\u21921", "rest": 210, "cue": "Controlled depth"}, {"name": "Seated Leg Curl", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 120, "cue": "Lean forward; long-length tension"}, {"name": "Leg Extension", "sets": 2, "reps": "10\u201315", "rir": "1\u21920", "rest": 90, "cue": "Hard lockout; controlled eccentric"}, {"name": "Machine Hip Adduction", "sets": 2, "reps": "10\u201315", "rir": "1", "rest": 90, "cue": "Controlled stretch"}, {"name": "Standing Calf Raise", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 90, "cue": "Two-second bottom stretch"}]}, "Thursday": {"title": "Rest & Recovery", "focus": "Recover so the next three sessions stay productive", "exercises": [], "recovery": ["20\u201330 minute easy walk", "5\u201310 minutes mobility", "Hit calories and protein", "Prepare meals", "Sleep 7.5\u20139 hours"]}, "Friday": {"title": "Push B \u2014 Delts", "focus": "Shoulders, upper chest, triceps", "exercises": [{"name": "Machine Shoulder Press", "sets": 3, "reps": "6\u201310", "rir": "2\u21921", "rest": 150, "cue": "Deep, stable ROM"}, {"name": "Low-Incline Dumbbell Press", "sets": 3, "reps": "8\u201312", "rir": "2\u21921", "rest": 120, "cue": "Keep incline low"}, {"name": "Machine Lateral Raise", "sets": 3, "reps": "10\u201315", "rir": "1\u21920", "rest": 75, "cue": "Controlled top position"}, {"name": "Low-to-High Cable Fly", "sets": 2, "reps": "12\u201315", "rir": "1", "rest": 75, "cue": "Sweep up and in"}, {"name": "Cable Pressdown", "sets": 3, "reps": "8\u201312", "rir": "1\u21920", "rest": 90, "cue": "Heavy and strict"}]}, "Saturday": {"title": "Pull B \u2014 Back Thickness", "focus": "Mid-back, lats, rear delts, biceps", "exercises": [{"name": "Super-ROM Cable Row", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 120, "cue": "Reach, then retract"}, {"name": "1-Arm Lat-Focused Cable Row", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 120, "cue": "Elbow toward hip"}, {"name": "Straight-Bar Lat Prayer", "sets": 2, "reps": "12\u201315", "rir": "1\u21920", "rest": 75, "cue": "Big overhead stretch"}, {"name": "Lying Rope Face Pull", "sets": 3, "reps": "10\u201315", "rir": "1", "rest": 75, "cue": "Pause in squeeze"}, {"name": "Bayesian Cable Curl", "sets": 3, "reps": "10\u201315", "rir": "1\u21920", "rest": 90, "cue": "Shoulder behind torso"}]}, "Sunday": {"title": "Legs B \u2014 Hamstrings", "focus": "Hamstrings, glutes, calves", "exercises": [{"name": "Romanian Deadlift", "sets": 3, "reps": "6\u201310", "rir": "3\u21922", "rest": 180, "cue": "Stop before lumbar motion"}, {"name": "Lying Leg Curl", "sets": 3, "reps": "8\u201312", "rir": "1", "rest": 120, "cue": "Hips pinned"}, {"name": "Bulgarian Split Squat", "sets": 2, "reps": "8\u201312", "rir": "2\u21921", "rest": 120, "cue": "Controlled depth"}, {"name": "Hip Thrust", "sets": 2, "reps": "8\u201312", "rir": "2\u21921", "rest": 120, "cue": "Posterior pelvic tilt"}, {"name": "Seated Calf Raise", "sets": 3, "reps": "10\u201315", "rir": "1", "rest": 90, "cue": "Full stretch and pause"}]}}};</script>
+<script>
+const DATA = window.APP_DATA;
+const KEY="stageReady2027";
+let state=JSON.parse(localStorage.getItem(KEY)||"null")||{
+  workouts:{},daily:{},weights:[],settings:{...DATA.dailyTargets},selectedDate:todayISO(),timer:0,timerRunning:false
+};
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function todayISO(){return new Date().toISOString().slice(0,10)}
+function dateObj(s){return new Date(s+"T12:00:00")}
+function dayName(s){return dateObj(s).toLocaleDateString(undefined,{weekday:"long"})}
+function fmtDate(s){return dateObj(s).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}
+function workoutKey(date,ex,set){return `${date}|${ex}|${set}`}
+function ensureDaily(date){state.daily[date] ||= {calories:"",protein:"",steps:"",water:"",tasks:{}};return state.daily[date]}
+function phaseFor(date){
+  if(date<DATA.startDate)return "Pre-Start";
+  if(date<=DATA.bulkEnd)return "Offseason Growth";
+  if(date<DATA.miniCutStart)return "Transition / Deload";
+  return "Mini-Cut / Prep Planning";
+}
+function daysBetween(a,b){return Math.ceil((dateObj(b)-dateObj(a))/86400000)}
+function render(){
+  renderHeader();renderWeek();renderWorkout();renderDaily();renderProgress();renderSettings();
+}
+function renderHeader(){
+  const d=state.selectedDate, phase=phaseFor(d);
+  document.getElementById("dateLabel").textContent=fmtDate(d);
+  document.getElementById("phasePill").textContent=phase;
+  const until=daysBetween(d,DATA.bulkEnd);
+  document.getElementById("countdown").textContent=until>=0?`${until} days until bulk review`:"Bulk review date passed";
+}
+function renderWeek(){
+  const root=document.getElementById("weekStrip");root.innerHTML="";
+  const d=dateObj(state.selectedDate);const dow=(d.getDay()+6)%7;
+  const mon=new Date(d);mon.setDate(d.getDate()-dow);
+  for(let i=0;i<7;i++){
+    const x=new Date(mon);x.setDate(mon.getDate()+i);const iso=x.toISOString().slice(0,10);
+    const b=document.createElement("button");b.className="daybtn"+(iso===state.selectedDate?" active":"");
+    const w=DATA.schedule[dayName(iso)]; if(isWorkoutComplete(iso,w)) b.classList.add("done");
+    b.innerHTML=`${x.toLocaleDateString(undefined,{weekday:"short"})}<br>${x.getDate()}`;
+    b.onclick=()=>{state.selectedDate=iso;save();render()};root.appendChild(b);
+  }
+}
+function isWorkoutComplete(date,w){
+  if(!w)return false;
+  if(!w.exercises.length)return !!ensureDaily(date).tasks.recoveryComplete;
+  return w.exercises.every((e,ei)=>Array.from({length:e.sets},(_,si)=>state.workouts[workoutKey(date,ei,si)]?.done).every(Boolean));
+}
+function renderWorkout(){
+  const date=state.selectedDate;const w=DATA.schedule[dayName(date)];const root=document.getElementById("workoutRoot");
+  document.getElementById("workoutTitle").textContent=w.title;
+  document.getElementById("workoutFocus").textContent=w.focus;
+  root.innerHTML="";
+  if(!w.exercises.length){
+    w.recovery.forEach((t,i)=>root.appendChild(checkRow(t,`rec${i}`,ensureDaily(date).tasks)));
+    const b=document.createElement("button");b.className="btn green";b.textContent="Mark recovery day complete";
+    b.onclick=()=>{ensureDaily(date).tasks.recoveryComplete=true;save();render()};root.appendChild(b);updateWorkoutProgress();return;
+  }
+  w.exercises.forEach((e,ei)=>{
+    const box=document.createElement("div");box.className="exercise";
+    box.innerHTML=`<div class="exercise-head"><div><div class="exercise-title">${e.name}</div>
+      <div class="meta">${e.sets} sets · ${e.reps} reps · RIR ${e.rir} · ${Math.round(e.rest/60*10)/10} min rest</div>
+      <div class="cue">${e.cue}</div></div><button class="btn" onclick="startTimer(${e.rest})">Timer</button></div>`;
+    for(let si=0;si<e.sets;si++){
+      const k=workoutKey(date,ei,si),v=state.workouts[k]||{};
+      const r=document.createElement("div");r.className="setrow";
+      r.innerHTML=`<div class="setnum">${si+1}</div>
+      <div><label>Weight</label><input type="number" inputmode="decimal" value="${v.weight??""}" data-k="${k}" data-f="weight"></div>
+      <div><label>Reps</label><input type="number" inputmode="numeric" value="${v.reps??""}" data-k="${k}" data-f="reps"></div>
+      <div><label>RIR</label><input type="number" inputmode="numeric" min="0" max="5" value="${v.rir??""}" data-k="${k}" data-f="rir"></div>
+      <input type="checkbox" ${v.done?"checked":""} data-k="${k}" data-f="done">`;
+      box.appendChild(r);
+    }
+    root.appendChild(box);
+  });
+  root.querySelectorAll("input").forEach(inp=>{
+    inp.onchange=()=>{const k=inp.dataset.k,f=inp.dataset.f;state.workouts[k]||={};state.workouts[k][f]=f==="done"?inp.checked:inp.value;save();updateWorkoutProgress();renderWeek()}
+  });
+  updateWorkoutProgress();
+}
+function updateWorkoutProgress(){
+  const date=state.selectedDate,w=DATA.schedule[dayName(date)];
+  let pct=0;
+  if(!w.exercises.length){pct=ensureDaily(date).tasks.recoveryComplete?100:0}
+  else{
+    const total=w.exercises.reduce((a,e)=>a+e.sets,0);
+    let done=0;w.exercises.forEach((e,ei)=>{for(let si=0;si<e.sets;si++)if(state.workouts[workoutKey(date,ei,si)]?.done)done++});
+    pct=Math.round(done/total*100);
+  }
+  document.getElementById("workoutPct").textContent=pct+"%";
+  document.getElementById("workoutBar").style.width=pct+"%";
+}
+function checkRow(text,key,obj){
+  const r=document.createElement("label");r.className="checkitem";
+  r.innerHTML=`<input type="checkbox" ${obj[key]?"checked":""}><span>${text}</span>`;
+  r.querySelector("input").onchange=e=>{obj[key]=e.target.checked;save();renderWeek()};return r;
+}
+function renderDaily(){
+  const d=ensureDaily(state.selectedDate),t=state.settings;
+  ["calories","protein","steps","water"].forEach(f=>{
+    const el=document.getElementById("daily_"+f);el.value=d[f]??"";
+    el.onchange=()=>{d[f]=el.value;save();renderDailyStats()}
+  });
+  document.getElementById("targetCalories").textContent=t.calories;
+  document.getElementById("targetProtein").textContent=t.protein+"g";
+  document.getElementById("targetSteps").textContent=t.steps.toLocaleString();
+  document.getElementById("targetWater").textContent=t.waterOz+" oz";
+  renderDailyStats();
+}
+function renderDailyStats(){
+  const d=ensureDaily(state.selectedDate),t=state.settings;
+  const vals=[["calories",t.calories],["protein",t.protein],["steps",t.steps],["water",t.waterOz]];
+  vals.forEach(([f,target])=>{const pct=Math.min(100,Math.round((Number(d[f])||0)/target*100));document.getElementById("bar_"+f).style.width=pct+"%"});
+}
+function renderProgress(){
+  const rows=document.getElementById("weightRows");rows.innerHTML="";
+  state.weights.slice().reverse().slice(0,12).forEach((x,idx)=>{
+    const tr=document.createElement("div");tr.className="checkitem";
+    tr.innerHTML=`<span>${fmtDate(x.date)}</span><b>${x.weight} lb</b><button class="btn danger small">Delete</button>`;
+    tr.querySelector("button").onclick=()=>{state.weights=state.weights.filter(y=>y!==x);save();renderProgress()};rows.appendChild(tr)
+  });
+  drawChart();
+}
+function addWeight(){
+  const date=document.getElementById("weightDate").value,weight=Number(document.getElementById("weightValue").value);
+  if(!date||!weight)return alert("Enter a date and bodyweight.");
+  state.weights.push({date,weight});state.weights.sort((a,b)=>a.date.localeCompare(b.date));save();renderProgress()
+}
+function drawChart(){
+  const c=document.getElementById("weightChart"),ctx=c.getContext("2d"),dpr=devicePixelRatio||1;
+  c.width=c.clientWidth*dpr;c.height=220*dpr;ctx.scale(dpr,dpr);const W=c.clientWidth,H=220;
+  ctx.clearRect(0,0,W,H);ctx.strokeStyle="#263449";ctx.lineWidth=1;
+  for(let i=1;i<5;i++){const y=i*H/5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+  const arr=state.weights.slice(-30);if(arr.length<2){ctx.fillStyle="#94a3b8";ctx.font="14px sans-serif";ctx.fillText("Add at least two weigh-ins to see a trend.",18,34);return}
+  const min=Math.min(...arr.map(x=>x.weight))-1,max=Math.max(...arr.map(x=>x.weight))+1;
+  ctx.strokeStyle="#d4af37";ctx.lineWidth=3;ctx.beginPath();
+  arr.forEach((x,i)=>{const px=12+i*(W-24)/(arr.length-1),py=H-18-(x.weight-min)/(max-min)*(H-36);i?ctx.lineTo(px,py):ctx.moveTo(px,py)});
+  ctx.stroke();
+}
+function renderSettings(){
+  ["calories","protein","steps","waterOz"].forEach(f=>{const el=document.getElementById("set_"+f);el.value=state.settings[f];el.onchange=()=>{state.settings[f]=Number(el.value);save();renderDaily()}})
+}
+let timerInt=null;
+function startTimer(sec){state.timer=sec;state.timerRunning=true;save();showTimer();clearInterval(timerInt);timerInt=setInterval(()=>{state.timer--;if(state.timer<=0){clearInterval(timerInt);state.timer=0;state.timerRunning=false;navigator.vibrate?.([200,100,200]);alert("Rest complete.");}save();showTimer()},1000)}
+function showTimer(){document.getElementById("timerBox").classList.toggle("hidden",state.timer<=0);document.getElementById("timerText").textContent=`${Math.floor(state.timer/60)}:${String(state.timer%60).padStart(2,"0")}`}
+function stopTimer(){clearInterval(timerInt);state.timer=0;state.timerRunning=false;save();showTimer()}
+function switchTab(id,btn){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));btn.classList.add("active");if(id==="progressTab")drawChart()}
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="stage-ready-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);save();render();alert("Backup imported.")}catch{alert("Invalid backup file.")}};r.readAsText(f)}
+function resetAll(){if(confirm("Delete all app data? This cannot be undone.")){localStorage.removeItem(KEY);location.reload()}}
+document.getElementById("weightDate").value=todayISO();
+render();showTimer();
+</script>
+
+</body></html>
